@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Broken Lab — Dashboard</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="loginView" class="login-wrap hidden">
+    <div class="login-card">
+      <div class="brand-row">
+        <div class="brand-badge">BL</div>
+        <span>Broken Lab</span>
+      </div>
+      <p class="muted">Sign in to manage devices, licenses, users, and app credentials.</p>
+      <form id="loginForm">
+        <div style="margin-bottom: 12px;">
+          <label for="loginUser">Username</label>
+          <input id="loginUser" type="text" value="admin" required />
+        </div>
+        <div style="margin-bottom: 16px;">
+          <label for="loginPass">Password</label>
+          <input id="loginPass" type="password" value="admin123" required />
+        </div>
+        <div id="loginError" class="muted" style="color: var(--red); margin-bottom: 10px;"></div>
+        <button class="btn btn-primary" style="width: 100%;" type="submit">Sign in</button>
+      </form>
+      <p class="muted" style="margin-top: 14px; margin-bottom: 0; font-size: 12px;">Default credentials: <code>admin</code> / <code>admin123</code></p>
+    </div>
+  </div>
+
+  <div id="appView" class="app-shell hidden">
+    <aside class="sidebar">
+      <div>
+        <div class="brand-row" style="padding: 0 8px;">
+          <div class="brand-badge">BL</div>
+          <span>Broken Lab</span>
+        </div>
+        <nav class="nav-list">
+          <button class="nav-item active" data-tab="overview">Overview &amp; Credentials</button>
+          <button class="nav-item" data-tab="devices">Devices</button>
+          <button class="nav-item" data-tab="licenses">Licenses</button>
+          <button class="nav-item" data-tab="users">Users</button>
+          <button class="nav-item" data-tab="variables">Variables</button>
+          <button class="nav-item" data-tab="features">Features</button>
+          <button class="nav-item" data-tab="metadata">Metadata</button>
+          <button class="nav-item" data-tab="scripts">Scripts</button>
+          <button class="nav-item" data-tab="sdk">SDK Files</button>
+          <button class="nav-item" data-tab="logs">Auth Logs</button>
+          <button class="nav-item" data-tab="settings">App Settings</button>
+        </nav>
+      </div>
+      <div style="padding: 8px;">
+        <button id="logoutBtn" class="btn" style="width: 100%;">Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <h1 id="pageTitle">Overview &amp; Credentials</h1>
+        <button id="refreshBtn" class="btn">Refresh</button>
+      </div>
+
+      <!-- Overview & Credentials -->
+      <section id="tab-overview" class="tab-panel">
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-label">Approved Devices</div><div class="stat-val" id="statApproved">0</div></div>
+          <div class="stat-card"><div class="stat-label">Pending Devices</div><div class="stat-val" id="statPending">0</div></div>
+          <div class="stat-card"><div class="stat-label">Active Licenses</div><div class="stat-val" id="statLicenses">0</div></div>
+          <div class="stat-card"><div class="stat-label">Users</div><div class="stat-val" id="statUsers">0</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Credentials</h2>
+              <p class="card-sub">Owner ID, app name, version and secret connect V1 and V2 SDKs. The AppKey connects V3 SDKs.</p>
+            </div>
+          </div>
+          <div class="cred-grid">
+            <div>
+              <label>Owner ID</label>
+              <div class="input-box">
+                <input id="credOwnerId" type="text" readonly />
+                <button class="icon-btn copy-btn" data-target="credOwnerId">Copy</button>
+              </div>
+            </div>
+            <div>
+              <label>App name</label>
+              <div class="input-box">
+                <input id="credAppName" type="text" readonly />
+                <button class="icon-btn copy-btn" data-target="credAppName">Copy</button>
+              </div>
+            </div>
+            <div>
+              <label>Version</label>
+              <div class="input-box">
+                <input id="credVersion" type="text" readonly />
+                <button class="icon-btn copy-btn" data-target="credVersion">Copy</button>
+              </div>
+            </div>
+            <div>
+              <label>App secret</label>
+              <div class="input-box">
+                <input id="credSecret" type="password" readonly />
+                <button class="icon-btn toggle-btn" data-target="credSecret">Show</button>
+                <button class="icon-btn copy-btn" data-target="credSecret">Copy</button>
+              </div>
+            </div>
+            <div class="field-full">
+              <div class="field-label-row">
+                <label>AppKey</label>
+                <button id="rotateKeyBtn" class="icon-btn">Rotate</button>
+              </div>
+              <div class="input-box">
+                <input id="credAppKey" type="text" readonly />
+                <button class="icon-btn toggle-btn" data-target="credAppKey">Hide</button>
+                <button class="icon-btn copy-btn" data-target="credAppKey">Copy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">SDK setup</h2>
+              <p class="card-sub">Choose your SDK language, then paste the code into your project.</p>
+            </div>
+          </div>
+          <div class="tabs-bar">
+            <button class="tab-pill active" data-sdk="cpp">C++ (V3)</button>
+            <button class="tab-pill" data-sdk="cs">C# (V3)</button>
+            <button class="tab-pill" data-sdk="py">Python</button>
+            <button class="tab-pill" data-sdk="curl">HTTP / cURL</button>
+          </div>
+          <pre id="sdkSnippet" class="code-block"></pre>
+        </div>
+      </section>
+
+      <!-- Devices -->
+      <section id="tab-devices" class="tab-panel hidden">
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom: 12px;">Add / Whitelist Device (SID / HWID)</h2>
+          <form id="deviceForm" class="form-row">
+            <div>
+              <label>Windows SID / HWID</label>
+              <input id="devSid" type="text" placeholder="S-1-5-21-..." required />
+            </div>
+            <div>
+              <label>Label</label>
+              <input id="devLabel" type="text" placeholder="Customer PC" />
+            </div>
+            <div>
+              <label>Plan</label>
+              <input id="devPlan" type="text" value="Standard" />
+            </div>
+            <div>
+              <label>Status</label>
+              <select id="devStatus">
+                <option value="approved">Approved</option>
+                <option value="pending">Pending</option>
+                <option value="banned">Banned</option>
+              </select>
+            </div>
+            <div>
+              <button class="btn btn-primary" type="submit">Add Device</button>
+            </div>
+          </form>
+          <table>
+            <thead>
+              <tr><th>SID / HWID</th><th>Label</th><th>Plan</th><th>Status</th><th>Last IP</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="devicesBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Licenses -->
+      <section id="tab-licenses" class="tab-panel hidden">
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom: 12px;">Generate Licenses</h2>
+          <form id="licenseForm" class="form-row">
+            <div>
+              <label>Count</label>
+              <input id="licCount" type="number" min="1" max="50" value="1" />
+            </div>
+            <div>
+              <label>Prefix</label>
+              <input id="licPrefix" type="text" value="AUTHX" />
+            </div>
+            <div>
+              <label>Plan</label>
+              <input id="licPlan" type="text" value="Pro" />
+            </div>
+            <div>
+              <label>Days (0 = Lifetime)</label>
+              <input id="licDays" type="number" min="0" value="30" />
+            </div>
+            <div>
+              <label>Device Limit</label>
+              <input id="licLimit" type="number" min="1" value="1" />
+            </div>
+            <div>
+              <button class="btn btn-primary" type="submit">Generate</button>
+            </div>
+          </form>
+          <table>
+            <thead>
+              <tr><th>License Key</th><th>Plan</th><th>Duration</th><th>Bound Devices</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="licensesBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Users -->
+      <section id="tab-users" class="tab-panel hidden">
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom: 12px;">Create User</h2>
+          <form id="userForm" class="form-row">
+            <div>
+              <label>Username</label>
+              <input id="usrName" type="text" required />
+            </div>
+            <div>
+              <label>Password</label>
+              <input id="usrPass" type="password" required />
+            </div>
+            <div>
+              <label>Plan</label>
+              <input id="usrPlan" type="text" value="Standard" />
+            </div>
+            <div>
+              <label>Days (0 = Lifetime)</label>
+              <input id="usrDays" type="number" min="0" value="30" />
+            </div>
+            <div>
+              <button class="btn btn-primary" type="submit">Create User</button>
+            </div>
+          </form>
+          <table>
+            <thead>
+              <tr><th>Username</th><th>Plan</th><th>Bound SID</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="usersBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Variables -->
+      <section id="tab-variables" class="tab-panel hidden">
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom: 12px;">App Variables (/v3/data/get &amp; /v3/data/set)</h2>
+          <form id="varForm" class="form-row">
+            <input id="varName" type="text" placeholder="Variable name" required />
+            <input id="varValue" type="text" placeholder="Value" required />
+            <button class="btn btn-primary" type="submit">Save Variable</button>
+          </form>
+          <table>
+            <thead><tr><th>Name</th><th>Value</th><th>Updated</th><th>Actions</th></tr></thead>
+            <tbody id="varsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section id="tab-features" class="tab-panel hidden">
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom: 12px;">Features (/v3/features/*)</h2>
+          <form id="featForm" class="form-row">
+            <input id="featName" type="text" placeholder="Feature name" required />
+            <input id="featVal" type="text" placeholder="Value (string or JSON)" />
+            <label style="display:flex;align-items:center;gap:6px;margin:0;"><input id="featEnabled" type="checkbox" checked style="width:auto;" />Enabled</label>
+            <button class="btn btn-primary" type="submit">Save Feature</button>
+          </form>
+          <table>
+            <thead><tr><th>Name</th><th>Enabled</th><th>Value</th><th>Actions</th></tr></thead>
+            <tbody id="featsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Metadata -->
+      <section id="tab-metadata" class="tab-panel hidden">
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom: 12px;">Metadata (/v3/metadata/*)</h2>
+          <form id="metaForm" class="form-row">
+            <input id="metaKey" type="text" placeholder="Key" required />
+            <input id="metaVal" type="text" placeholder="Value (string or JSON)" required />
+            <button class="btn btn-primary" type="submit">Save Metadata</button>
+          </form>
+          <table>
+            <thead><tr><th>Key</th><th>Value</th><th>Actions</th></tr></thead>
+            <tbody id="metaBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Scripts -->
+      <section id="tab-scripts" class="tab-panel hidden">
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom: 12px;">Signed Scripts (/v3/scripts/get)</h2>
+          <form id="scriptForm" style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px;">
+            <div class="form-row">
+              <input id="scriptName" type="text" placeholder="Script name" required />
+              <input id="scriptRev" type="number" min="1" placeholder="Revision (auto)" />
+              <input id="scriptMinRev" type="number" min="1" value="1" placeholder="Min revision" />
+            </div>
+            <textarea id="scriptContent" rows="4" placeholder="Script content..." style="width:100%;padding:8px;border-radius:6px;background:var(--bg);color:var(--text);border:1px solid var(--border);font-family:monospace;" required></textarea>
+            <div><button class="btn btn-primary" type="submit">Save &amp; Sign Script</button></div>
+          </form>
+          <table>
+            <thead><tr><th>Name</th><th>Revision</th><th>Min Rev</th><th>Bytes</th><th>Actions</th></tr></thead>
+            <tbody id="scriptsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SDK Files -->
+      <section id="tab-sdk" class="tab-panel hidden">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">SDK Files (C &amp; C++)</h2>
+              <p class="card-sub">Pre-configured with your local endpoint and Ed25519 public keys. Drop into your project and build.</p>
+            </div>
+            <button id="downloadAllSdkBtn" class="btn btn-primary">Download All (ZIP)</button>
+          </div>
+          <table>
+            <thead>
+              <tr><th>File Path</th><th>Size</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="sdkFilesBody"></tbody>
+          </table>
+        </div>
+
+        <div id="sdkPreviewCard" class="card hidden">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" id="sdkPreviewTitle">File Preview</h2>
+              <p class="card-sub" id="sdkPreviewSub"></p>
+            </div>
+            <button id="copySdkPreviewBtn" class="btn btn-sm">Copy Contents</button>
+          </div>
+          <pre id="sdkPreviewCode" style="max-height:420px;overflow:auto;background:var(--bg);padding:12px;border-radius:6px;border:1px solid var(--border);font-size:12px;line-height:1.45;"></pre>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Server Ed25519 Public Keys</h2>
+              <p class="card-sub">Embedded automatically in <code>sdk/c/authlyx.h</code> for response, offline permit, and script verification.</p>
+            </div>
+          </div>
+          <div class="cred-grid">
+            <div class="field-full">
+              <label>Response Key ID</label>
+              <div class="input-box">
+                <input id="sdkRespKeyId" type="text" readonly />
+                <button class="icon-btn copy-btn" data-target="sdkRespKeyId">Copy</button>
+              </div>
+            </div>
+            <div class="field-full">
+              <label>Offline Permit Key ID</label>
+              <div class="input-box">
+                <input id="sdkOffKeyId" type="text" readonly />
+                <button class="icon-btn copy-btn" data-target="sdkOffKeyId">Copy</button>
+              </div>
+            </div>
+            <div class="field-full">
+              <label>Script Signing Key ID</label>
+              <div class="input-box">
+                <input id="sdkScrKeyId" type="text" readonly />
+                <button class="icon-btn copy-btn" data-target="sdkScrKeyId">Copy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Logs -->
+      <section id="tab-logs" class="tab-panel hidden">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Authentication Logs</h2>
+              <p class="card-sub">Recent /v3/initialize, /v3/login, and panel events.</p>
+            </div>
+            <button id="clearLogsBtn" class="btn btn-danger btn-sm">Clear Logs</button>
+          </div>
+          <table>
+            <thead>
+              <tr><th>Time</th><th>Event</th><th>Actor / Key</th><th>IP</th><th>Result</th><th>Detail</th></tr>
+            </thead>
+            <tbody id="logsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Settings -->
+      <section id="tab-settings" class="tab-panel hidden">
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom: 12px;">Application Settings</h2>
+          <form id="settingsForm" class="cred-grid">
+            <div>
+              <label>App Name</label>
+              <input id="setAppName" type="text" required />
+            </div>
+            <div>
+              <label>Version</label>
+              <input id="setVersion" type="text" required />
+            </div>
+            <div>
+              <label>Webhook URL (optional)</label>
+              <input id="setWebhookUrl" type="url" placeholder="https://discord.com/api/webhooks/..." />
+            </div>
+            <div>
+              <label>Update Download URL (optional)</label>
+              <input id="setDownloadUrl" type="url" placeholder="https://..." />
+            </div>
+            <div>
+              <label><input id="setEnforceVer" type="checkbox" style="width:auto;margin-right:6px;" />Enforce Version Match</label>
+            </div>
+            <div>
+              <label><input id="setAutoDevice" type="checkbox" style="width:auto;margin-right:6px;" />Auto-queue unknown devices as Pending</label>
+            </div>
+            <div class="field-full">
+              <button class="btn btn-primary" type="submit">Save Settings</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

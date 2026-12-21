@@ -1,0 +1,141 @@
+{
+  "AdminUsername": "admin",
+  "AdminPasswordHash": "5116a0157bbce92478522237292b7090d34a2e7736634aab8598045eefdc50ae",
+  "App": {
+    "OwnerId": "983eb4bd0158",
+    "AppId": "app_983eb4bd0158",
+    "AppName": "dll",
+    "Version": "1.0.0",
+    "AppSecret": "P3fSzzvFHXjYVcJlSdPjLqIlwe3nfPbkNHu5TTod",
+    "AppKey": "dll_0c2a87d6bbaf5b15ac9d17f04fd70da451a3d01455f8f906",
+    "EnforceVersion": false,
+    "AllowDeviceAutoCreate": true,
+    "WebhookUrl": "",
+    "DownloadUrl": "",
+    "UpdateNotes": "",
+    "ResponseKeyId": "ax-resp-1",
+    "ResponseSeedHex": "4a7e19c3b8054f2d91e630a8c572b40f1d8e63a97c4502b19e84d3f6a1c75029",
+    "OfflineKeyId": "ax-off-1",
+    "OfflineSeedHex": "9c3b12f04e87a65d21c9b40873f5e2a160d847c392b15f0e8a4c7d2931e60b54",
+    "ScriptKeyId": "ax-scr-1",
+    "ScriptSeedHex": "71d4e8a205c93b6f18e2a47d90c35f1b62a8d4e907c153b82f6e9a04d1c73852"
+  },
+  "Devices": [
+    {
+      "Id": "3666462dae1e",
+      "Sid": "S-1-5-21-3284153596-511049189-860195410-1001",
+      "Label": "Auto-discovered PC",
+      "Plan": "Standard",
+      "Status": "approved",
+      "IsLifetime": true,
+      "ExpiresAt": null,
+      "CreatedAt": "2026-12-20T18:59:00.7072826+00:00",
+      "LastLoginAt": "2026-12-20T19:03:15.7038753+00:00",
+      "LastIp": "::1"
+    }
+  ],
+  "Licenses": [],
+  "Users": [],
+  "Variables": [
+    {
+      "Name": "sdk_var",
+      "Value": "hello_world",
+      "UpdatedAt": "2026-12-20T17:55:54.8916124+00:00"
+    },
+    {
+      "Name": "motd",
+      "Value": "Welcome to AuthlyX Local Panel",
+      "UpdatedAt": "2026-12-20T17:55:51.1242538+00:00"
+    },
+    {
+      "Name": "min_build",
+      "Value": "100",
+      "UpdatedAt": "2026-12-20T17:55:51.1242789+00:00"
+    }
+  ],
+  "Features": [
+    {
+      "Name": "loader_access",
+      "Enabled": true,
+      "Value": "enabled"
+    },
+    {
+      "Name": "vip_module",
+      "Enabled": true,
+      "Value": {
+        "tier": "pro",
+        "maxThreads": 4
+      }
+    }
+  ],
+  "Metadata": {
+    "announcement": "Connected to local AuthlyXPanel",
+    "support_url": "http://localhost:5000",
+    "sdk_key": "sdk_val"
+  },
+  "Scripts": [
+    {
+      "Name": "hello",
+      "Revision": 1,
+      "MinimumRevision": 1,
+      "Content": "-- AuthlyX signed script\nprint(\u0022Hello from local AuthlyXPanel!\u0022)\n",
+      "UpdatedAt": "2026-12-20T17:55:51.1243875+00:00"
+    }
+  ],
+  "Logs": [
+    {
+      "Id": "9cf74fb1cba6",
+      "Timestamp": "2026-12-20T19:03:16.4026331+00:00",
+      "EventType": "client_log",
+      "Actor": "S-1-5-21-3284153596-511049189-860195410-1001",
+      "Ip": "::1",
+      "Success": true,
+      "Detail": "BrokenInternal DLL authorized (S-1-5-21-3284153596-511049189-860195410-1001)"
+    },
+    {
+      "Id": "0d045c85d3a3",
+      "Timestamp": "2026-12-20T19:03:15.7042365+00:00",
+      "EventType": "device_login",
+      "Actor": "S-1-5-21-3284153596-511049189-860195410-1001",
+      "Ip": "::1",
+      "Success": true,
+      "Detail": "Signed in (Standard)"
+    },
+    {
+      "Id": "a3d98a6a70fe",
+      "Timestamp": "2026-12-20T19:03:14.1557022+00:00",
+      "EventType": "initialize",
+      "Actor": "dll",
+      "Ip": "::1",
+      "Success": true,
+      "Detail": "Initialized v1.0.0"
+    },
+    {
+      "Id": "2c45fcc0e8da",
+      "Timestamp": "2026-12-20T19:00:05.3572721+00:00",
+      "EventType": "admin_device_update",
+      "Actor": "S-1-5-21-3284153596-511049189-860195410-1001",
+      "Ip": "panel",
+      "Success": true,
+      "Detail": "Status -\u003E approved"
+    },
+    {
+      "Id": "ca3b181aae04",
+      "Timestamp": "2026-12-20T18:59:00.7073006+00:00",
+      "EventType": "device_login",
+      "Actor": "S-1-5-21-3284153596-511049189-860195410-1001",
+      "Ip": "::1",
+      "Success": false,
+      "Detail": "Device not found (queued as pending)"
+    },
+    {
+      "Id": "f0d54f2a84d1",
+      "Timestamp": "2026-12-20T18:58:58.8987237+00:00",
+      "EventType": "initialize",
+      "Actor": "dll",
+      "Ip": "::1",
+      "Success": true,
+      "Detail": "Initialized v1.0.0"
+    }
+  ]
+}
